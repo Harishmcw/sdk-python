@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ["3.10", "3.14"]
-        os: [ubuntu-latest, ubuntu-arm, macos-arm, windows-latest]
+        os: [ubuntu-latest, ubuntu-arm, macos-arm, windows-latest, windows-arm]
         include:
           - os: ubuntu-latest
             python: "3.14"
@@ -34,6 +34,8 @@ jobs:
             runsOn: ubuntu-24.04-arm64-2-core
           - os: macos-arm
             runsOn: macos-latest
+          - os: windows-arm
+            runsOn: windows-11-arm
     runs-on: ${{ matrix.runsOn || matrix.os }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
